@@ -36,20 +36,9 @@ at <- at[order(at$year), ]
 out <- data.frame(year = as.integer(at$year),
                   iran_born = as.integer(at$value))
 
-# Interpolate 2010-2011 gap (Eurostat has no data for these years)
-if (!2010 %in% out$year & 2009 %in% out$year & 2012 %in% out$year) {
-  v2009 <- out$iran_born[out$year == 2009]
-  v2012 <- out$iran_born[out$year == 2012]
-  gap <- data.frame(
-    year = c(2010L, 2011L),
-    iran_born = as.integer(round(c(
-      v2009 + (v2012 - v2009) * 1/3,
-      v2009 + (v2012 - v2009) * 2/3
-    )))
-  )
-  out <- rbind(out, gap)
-  out <- out[order(out$year), ]
-}
+# Eurostat has no Austrian value for 2010-2011. The gap stays a gap: the chart
+# connects 2009 to 2012 with a line and shows markers only where data exists
+# (interpolated points removed 2026-12-14, Kevan's ruling).
 
 dir.create("data/austria", showWarnings = FALSE, recursive = TRUE)
 write.csv(out, "data/austria/at_trend.csv", row.names = FALSE)
