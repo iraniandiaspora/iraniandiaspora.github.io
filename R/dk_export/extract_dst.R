@@ -69,8 +69,8 @@ names(region_agg) <- c("region_code", "region_name", "count")
 write.csv(region_agg, file.path(OUT_DIR, "dk_region.csv"), row.names = FALSE)
 cat(sprintf("  dk_region.csv (%d regions)\n", nrow(region_agg)))
 
-# ---- 4. Employment by industry (Q4 2024) ----
-ind_raw <- read.csv(file.path(DST_DIR, "iran_industry_2024q4.csv"),
+# ---- 4. Employment by industry (Q4 2025) ----
+ind_raw <- read.csv(file.path(DST_DIR, "iran_industry_2025q4.csv"),
                     sep = ";", stringsAsFactors = FALSE, fileEncoding = "UTF-8")
 # TAL;BRANCHEDB0738;OPRINDLAND;KØN;TID;INDHOLD
 ind_raw$count <- as.integer(ind_raw$INDHOLD)

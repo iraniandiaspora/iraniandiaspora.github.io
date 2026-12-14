@@ -90,8 +90,8 @@ STR <- list(
     en = "Source: %s &mdash; Population Register, 2026",
     fa = "منبع: %s &mdash; ثبت جمعیت، 2026"),
   dk_src_emp = list(
-    en = "Source: %s &mdash; Register-based Labour Force Statistics, full-time employees, fourth quarter 2024",
-    fa = "منبع: %s &mdash; آمار نیروی کار مبتنی بر ثبت (Register-based Labour Force Statistics)، کارکنان تمام‌وقت، سه‌ماهه چهارم 2024"),
+    en = "Source: %s &mdash; Register-based Labour Force Statistics, full-time employees, fourth quarter 2025",
+    fa = "منبع: %s &mdash; آمار نیروی کار مبتنی بر ثبت (Register-based Labour Force Statistics)، کارکنان تمام‌وقت، سه‌ماهه چهارم 2025"),
 
   # --- workinc: page + industry chart --------------------------------------
   dk_workinc_title = list(

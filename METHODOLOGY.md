@@ -114,7 +114,7 @@ Iranian-origin residents are identified in the population register maintained by
 
 The descendant category requires that neither parent is a Danish citizen born in Denmark. Third-generation residents (both parents Danish-born citizens) are not counted. The population chart shows both immigrants and descendants as a stacked area chart, 1980–2026.
 
-Employment data come from the Register-based Labour Force Statistics (RAS), which provides a 19-sector industry breakdown for Iranian-origin full-time employees (fourth quarter of 2024).
+Employment data come from the Register-based Labour Force Statistics (RAS), which provides a 19-sector industry breakdown for Iranian-origin full-time employees (fourth quarter of 2025).
 
 **Data access:** DST data are publicly available via [StatBank Denmark](https://www.statbank.dk/statbank5a/default.asp?w=1920).
 
