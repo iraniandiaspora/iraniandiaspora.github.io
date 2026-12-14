@@ -17,17 +17,19 @@ Iranian-Americans are identified in the American Community Survey (ACS) using fo
 1. **Place of birth** – born in Iran
 2. **Ancestry** – reports "Iranian" as first or second ancestry
 3. **Race** – writes in "Iranian" under the White race category (2024 survey only)
-4. **Parental origin** – lives with a parent who meets any of the above criteria
+4. **Parental origin** – lives with a parent who meets any of the above criteria. In the 5-Year data this means a child of the householder in a household where the householder or the householder's spouse or partner meets one of them
 
-The headline estimate of 794,915 uses the 2024 ACS 1-Year survey, which is the only year that includes all four criteria. The detail pages (immigration, marriage, education, work, income) use the 2020–2024 ACS 5-Year pooled data (754,595), which excludes the race write-in because it is not available in multi-year files. The waterfall chart on the Population page shows how each criterion, and its overlaps, contribute to the total.
+The headline estimate of 794,915 uses the 2024 ACS 1-Year survey, which is the only year that includes all four criteria. The detail pages (immigration, marriage, education, work, income) use the 2020–2024 ACS 5-Year pooled data (756,550), which excludes the race write-in because it is not available in multi-year files. The waterfall chart on the Population page shows how each criterion, and its overlaps, contribute to the total.
 
 The race criterion counts people who write in "Iranian" as a single race; those who mark "Iranian" together with another race are included only when they also report Iranian birthplace or ancestry, so a small number of multiracial Iranians who identify through the race question alone are not counted.
 
 Persian language is not used as a standalone criterion because the Census language category also captures Afghan Dari speakers.
 
+On the education, work, marriage, and income pages, "first generation" means born in Iran and "second generation" means everyone else who is counted, including a small number of people born in a third country. The language page is narrower: its second generation is limited to people born in the United States.
+
 ### Income
 
-The income page compares Iranian-American households to the national distribution. National pre-tax household income decile thresholds are computed from all U.S. households with a reference person aged 25–54. Iranian households are then placed into those decile bins. Each decile holds 10% of all U.S. households; shares above or below 10% indicate over- or under-representation.
+The income page compares Iranian-American households to the national distribution. National pre-tax household income decile thresholds are computed from all U.S. households with a reference person aged 25–54. Incomes from the five survey years are converted to 2024 dollars with the Census Bureau's adjustment factor before the thresholds are computed. Iranian households are then placed into those decile bins. Each decile holds 10% of all U.S. households; shares above or below 10% indicate over- or under-representation.
 
 ### Immigration History
 

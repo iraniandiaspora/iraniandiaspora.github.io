@@ -19,6 +19,9 @@ library(readr)
 library(jsonlite)
 
 DATA_DIR <- "data/us"
+# Weighted total of the 5-year detail file; the state-map hover shows each
+# state as a share of it. Read from the data so it cannot go stale.
+US_DETAIL_TOTAL <- format(sum(read.csv(file.path(DATA_DIR, "iran_data.csv"))$PERWT), scientific = FALSE)
 
 # Shared helpers: strip_internal_classes(), plotly_to_json(), plotly_div(),
 # iframe_resize_script, MAPBOX_ATTRIB_HIDE_CSS, hbar_over_labels(), pct_lab(),
@@ -1641,7 +1644,7 @@ stateMap.on("load", function() {
     stateMap.getCanvas().style.cursor = "pointer";
     const f = e.features[0];
     const pop = Number(f.properties.population_est);
-    const pct = (pop / 754595 * 100).toFixed(1);
+    const pct = (pop / ', US_DETAIL_TOTAL, ' * 100).toFixed(1);
     popup.setLngLat(e.lngLat)
       .setHTML("<b>" + f.properties.state + "</b><br>" + pop.toLocaleString() + "', tr("us_map_label_ia"), '" + pct + "', tr("us_map_pct_us"), '")
       .addTo(stateMap);
