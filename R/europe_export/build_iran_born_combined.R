@@ -133,6 +133,16 @@ uk_data <- tibble(
 )
 
 # Combine ------------------------------------------------------------------
+# Guard (2026-12-14): the Germany and UK values above are typed in by hand.
+# Check them against the files the country pages are built from, so a refreshed
+# Mikrozensus or census summary cannot leave the overview behind.
+de_hl <- read_csv("data/germany/de_headline.csv", show_col_types = FALSE)
+uk_sum <- read_csv("data/uk/iran_uk_summary_2021.csv", show_col_types = FALSE)
+stopifnot(
+  de_hl$value_thousands[de_hl$category == "first_gen"] * 1000 == de_data$value,
+  uk_sum$iran_born[uk_sum$country == "UK total"] == uk_data$value
+)
+
 combined <- bind_rows(euro, de_data, dk_data, ch_data, uk_data, fr_data) %>%
   arrange(geo, year)
 

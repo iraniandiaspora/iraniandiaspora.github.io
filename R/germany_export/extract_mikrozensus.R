@@ -116,6 +116,12 @@ headline <- t53 %>%
   )) %>%
   filter(!is.na(category)) %>%
   select(category, value_thousands = value_k)
+# Guard (2026-12-14): labels are matched as exact strings, so a relabelled or
+# missing row would otherwise drop out silently.
+stopifnot(setequal(headline$category,
+                   c("total", "german_citizens", "foreign_citizens",
+                     "first_gen", "second_gen")),
+          nrow(headline) == 5, !anyNA(headline$value_thousands))
 write.csv(headline, file.path(out_dir, "de_headline.csv"), row.names = FALSE)
 cat("  de_headline.csv (", nrow(headline), " rows)\n", sep = "")
 
@@ -135,6 +141,7 @@ bund_out <- bund %>%
   mutate(gen = gen_label(val2)) %>%
   filter(val1 %in% laender, !is.na(gen)) %>%
   select(land = val1, gen, value_k, suppressed, low_rel)
+stopifnot(nrow(bund_out) == 2 * length(laender))  # 16 states x 2 generation rows
 write.csv(bund_out, file.path(out_dir, "de_bundesland.csv"), row.names = FALSE)
 cat("  de_bundesland.csv (", nrow(bund_out), " rows)\n", sep = "")
 
@@ -188,6 +195,11 @@ emp_out <- emp %>%
   ) %>%
   filter(!is.na(gen), !is.na(section)) %>%
   select(section, category = val1, gen, value_k, suppressed, low_rel)
+# Guard (2026-12-14): every matched label appears once per generation row. The
+# income label carries Destatis's own spelling "Nettoeinkommmen"; if Destatis
+# corrects it, this stops here instead of losing the under-500 band.
+stopifnot(identical(as.integer(table(emp_out$section)[c("income", "industry", "status", "stellung")]),
+                    c(18L, 10L, 10L, 10L)))
 write.csv(emp_out, file.path(out_dir, "de_employment.csv"), row.names = FALSE)
 cat("  de_employment.csv (", nrow(emp_out), " rows)\n", sep = "")
 
@@ -265,6 +277,7 @@ duration_out <- dur_rows %>%
   )) %>%
   filter(!is.na(bucket)) %>%
   select(bucket, value_k, suppressed, low_rel)
+stopifnot(nrow(duration_out) == 8, !anyDuplicated(duration_out$bucket))
 write.csv(duration_out, file.path(out_dir, "de_duration.csv"), row.names = FALSE)
 cat("  de_duration.csv (", nrow(duration_out), " rows)\n", sep = "")
 

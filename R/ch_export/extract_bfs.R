@@ -128,7 +128,17 @@ d <- post_json("px-x-0103010000_499", list(
 # Order: [total/total, total/male, total/female,
 #         swiss/total, swiss/male, swiss/female,
 #         iranian/total, iranian/male, iranian/female]
+# Guard (2026-12-14): v[] below is read by position, which assumes the only
+# multi-valued dimensions are citizenship (total, Swiss, Iranian) then sex
+# (total, male, female), in that order.
+stopifnot(
+  identical(unlist(d$id)[unlist(d$size) > 1],
+            c("Staatsangeh\u00f6rigkeit", "Geschlecht")),
+  identical(unname(dim_codes(d, "Staatsangeh\u00f6rigkeit")), c("-99999", "8100", "8513")),
+  identical(unname(dim_codes(d, "Geschlecht")), c("-99999", "1", "2"))
+)
 v <- unlist(d$value)
+stopifnot(length(v) == 9)
 total          <- v[1]
 male           <- v[2]
 female         <- v[3]

@@ -34,6 +34,9 @@ cat("Loading trend (1st + 2nd gen, 1990-2025)...\n")
 tr_json <- read_json(file.path(IN_DIR, "fi_iran_origin_trend.json"))
 years    <- names(tr_json$dimension$Vuosi$category$index)
 origins  <- names(tr_json$dimension$Syntyperä$category$index)
+# Guard (2026-12-14): the positional split below assumes origin 22 (born abroad)
+# comes first and 21 (born in Finland) second.
+stopifnot(identical(origins, c("22", "21")))
 vals     <- unlist(tr_json$value)
 n_years  <- length(years)
 # Dim order: Syntyperä, Taustamaa, Kieli, Vuosi, Ikä, Sukupuoli, Tiedot.
@@ -57,6 +60,7 @@ cat("\nLoading age × sex 2025...\n")
 as_json <- read_json(file.path(IN_DIR, "fi_iran_age_sex_2025.json"))
 age_codes <- names(as_json$dimension$Ikä$category$index)
 sex_codes <- names(as_json$dimension$Sukupuoli$category$index)
+stopifnot(setequal(sex_codes, c("1", "2")))  # 1 = male, 2 = female
 origin_codes_as <- names(as_json$dimension$Syntyperä$category$index)
 age_labels <- unlist(as_json$dimension$Ikä$category$label)
 vals_as <- unlist(as_json$value)

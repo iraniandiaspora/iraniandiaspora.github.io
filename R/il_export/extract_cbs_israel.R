@@ -106,8 +106,12 @@ comp_rows <- list(
   list(row = 13, name = "Syria and Lebanon")
 )
 
+# Guard (2026-12-14): rows are read by position, so check each row's printed
+# country name before using it (first word only: the sheet prints "Turkiye").
 comp_df <- do.call(rbind, lapply(comp_rows, function(r) {
   row <- d[r$row, ]
+  key <- if (r$row == 8) "^T.rkiye" else paste0("^", sub(" .*", "", r$name))
+  stopifnot(grepl(key, as.character(row[[1]])))
   data.frame(
     country = r$name,
     gen1 = as.numeric(row[[10]]) * 1000,

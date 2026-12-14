@@ -408,6 +408,8 @@ immtype_colors <- c("Economic immigrants" = "#1a4e72",
                     "Family-sponsored immigrants" = "#4a8c6f",
                     "Refugees" = "#d4a943")
 period_order_cat <- c("1990-1999", "2000-2009", "2010-2019", "2020-2021")
+# The chart is post-1990 by design; the CSV also carries a 1980-1989 row.
+immig_cat_long <- immig_cat_long[immig_cat_long$arrival_period %in% period_order_cat, ]
 immig_cat_long$arrival_period <- factor(immig_cat_long$arrival_period, levels = period_order_cat)
 immig_cat_long$category <- factor(immig_cat_long$category, levels = immtype_cats)
 
