@@ -165,13 +165,13 @@ arrival <- arrival[order(arrival$arrival_year), ]
 write.csv(arrival, file.path(OUT_DIR, "nl_arrival_year.csv"), row.names = FALSE)
 cat("  nl_arrival_year.csv\n")
 
-# ---- 8. Income comparison (85397NED, 2011-2024) ----
-raw_inc <- fromJSON(file.path(CBS_DIR, "iran_wealth_income.json"))
+# ---- 8. Income comparison (85397NED, 2011-2025; 2025 provisional) ----
+raw_inc <- fromJSON(file.path(CBS_DIR, "iran_wealth_income_2025.json"))
 inc_rows <- raw_inc$value
 # Filter to total parental origin (T001638)
 iran_inc <- inc_rows[inc_rows$GeboortelandOudersHoofdkostwinner == "T001638", ]
 
-raw_nl_inc <- fromJSON(file.path(CBS_DIR, "nl_total_wealth_income.json"))
+raw_nl_inc <- fromJSON(file.path(CBS_DIR, "nl_total_wealth_income_2025.json"))
 nl_inc <- raw_nl_inc$value
 
 cbs_num <- function(x) {

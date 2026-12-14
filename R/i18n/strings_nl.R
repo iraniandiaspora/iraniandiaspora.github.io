@@ -117,8 +117,8 @@ STR <- list(
     en = "Source: %s &mdash; Statistics Netherlands, residence duration, January 2026",
     fa = "منبع: %s &mdash; اداره آمار هلند، مدت اقامت، ژانویه 2026"),
   nl_src_cbs_income = list(
-    en = "Source: %s &mdash; Statistics Netherlands, household income and wealth, 2011&ndash;2024",
-    fa = "منبع: %s &mdash; اداره آمار هلند، درآمد و دارایی خانوار، 2011&ndash;2024"),
+    en = "Source: %s &mdash; Statistics Netherlands, household income and wealth, 2011&ndash;2025",
+    fa = "منبع: %s &mdash; اداره آمار هلند، درآمد و دارایی خانوار، 2011&ndash;2025"),
 
   # --- workinc: page + text cards ------------------------------------------
   nl_workinc_title = list(
